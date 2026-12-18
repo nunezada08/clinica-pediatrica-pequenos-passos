@@ -1,0 +1,30 @@
+erDiagram
+    USUARIOS {
+        SERIAL id PK
+        VARCHAR nome
+        VARCHAR cpf UK
+        VARCHAR senha_hash
+    }
+    RESPONSAVEIS {
+        SERIAL id PK
+        VARCHAR nome
+        VARCHAR cpf UK
+        VARCHAR email
+        VARCHAR telefone
+    }
+    CRIANCAS {
+        SERIAL id PK
+        VARCHAR nome
+        DATE data_nascimento
+        INTEGER responsavel_id FK
+    }
+    ATENDIMENTOS {
+        SERIAL id PK
+        INTEGER crianca_id FK
+        DATE data_atendimento
+        TIME horario
+        VARCHAR motivo
+        VARCHAR situacao
+    }
+    RESPONSAVEIS ||--o{ CRIANCAS : responsavel
+    CRIANCAS ||--o{ ATENDIMENTOS : atendimento
