@@ -1,0 +1,27 @@
+PROJETO PRÁTICO — GESTÃO DE CLÍNICA PEDIÁTRICA
+
+1. Objetivo
+O sistema informatiza o cadastro de responsáveis, crianças e atendimentos da Clínica Pediátrica Pequenos Passos. O acesso é restrito a operadores autenticados.
+
+2. Requisitos funcionais
+RF01: permitir login com CPF e senha, usando bcrypt e mensagem genérica para credenciais inválidas.
+RF02: exibir página inicial com nome do operador, módulos e logout.
+RF03: permitir cadastrar, listar, editar e excluir responsáveis.
+RF04: pesquisar responsáveis por trecho do nome.
+RF05: cadastrar, listar, editar e excluir crianças com responsável obrigatório.
+RF06: cadastrar, listar, editar e excluir atendimentos vinculados a uma criança.
+RF07: exibir criança e responsável na listagem de atendimentos por meio de JOIN.
+RF08: ordenar atendimentos por data e horário.
+RF09: proteger rotas internas com sessão e configurar expiração.
+
+3. Tecnologias e infraestrutura
+Node.js 20+, Express, EJS, PostgreSQL, express-session, connect-pg-simple, bcrypt, dotenv e method-override. A aplicação roda localmente na porta HTTP 3000. O PostgreSQL pode usar a porta 7777 conforme o laboratório. Os formulários são tradicionais e o servidor renderiza as páginas.
+
+4. Segurança e integridade
+Senhas são armazenadas com hash bcrypt. As consultas usam parâmetros do PostgreSQL. As FKs são NOT NULL e usam ON DELETE RESTRICT para impedir órfãos e evitar excluir responsáveis com crianças vinculadas. A sessão expira em 30 minutos e o logout destrói a sessão.
+
+5. Dados de teste
+O SQL cria pelo menos três usuários, três responsáveis, três crianças e três atendimentos, com vínculos válidos e informações fictícias.
+
+6. Evidências de teste
+Login correto abre o painel. Login incorreto exibe aviso genérico. Rotas internas redirecionam visitantes para o login. A busca parcial filtra responsáveis. O formulário de criança lista responsáveis existentes. O formulário de atendimento lista crianças existentes. A listagem de atendimentos exibe criança e responsável e segue a ordem cronológica.
