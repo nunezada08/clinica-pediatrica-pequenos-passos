@@ -1,0 +1,5 @@
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-mark">+</span><span><strong>Pequenos<br>Passos</strong><small>gestão clínica</small></span></a>
+  <nav class="nav"><a class="<%= currentPath === '/' ? 'active' : '' %>" href="/">Painel</a><a class="<%= currentPath.startsWith('/responsaveis') ? 'active' : '' %>" href="/responsaveis">Responsáveis</a><a class="<%= currentPath.startsWith('/criancas') ? 'active' : '' %>" href="/criancas">Crianças</a><a class="<%= currentPath.startsWith('/atendimentos') ? 'active' : '' %>" href="/atendimentos">Atendimentos</a></nav>
+  <div class="sidebar-footer"><div>Operador</div><strong><%= user.nome %></strong><form method="post" action="/logout"><button class="btn secondary" type="submit">Sair da conta</button></form></div>
+</aside>
